@@ -1,5 +1,41 @@
 const commonScriptUrl = document.currentScript.src;
 
+function initAnalytics() {
+  const measurementId = "G-6X0BDHRPZX";
+  const containerId = "GTM-TRR38Z77";
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag =
+    window.gtag ||
+    function () {
+      window.dataLayer.push(arguments);
+    };
+
+  window.gtag("js", new Date());
+  window.gtag("config", measurementId);
+
+  const analyticsScript = document.createElement("script");
+  analyticsScript.async = true;
+  analyticsScript.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+  document.head.appendChild(analyticsScript);
+
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+
+    const firstScript = d.getElementsByTagName(s)[0];
+    const tagManagerScript = d.createElement(s);
+    const dataLayerQuery = l !== "dataLayer" ? `&l=${l}` : "";
+
+    tagManagerScript.async = true;
+    tagManagerScript.src =
+      `https://www.googletagmanager.com/gtm.js?id=${i}` + dataLayerQuery;
+    firstScript.parentNode.insertBefore(tagManagerScript, firstScript);
+  })(window, document, "script", "dataLayer", containerId);
+}
+
+initAnalytics();
+
 function initFooterTopButton() {
   const footer = document.querySelector("footer");
 
