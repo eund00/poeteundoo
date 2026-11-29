@@ -1,0 +1,148 @@
+.interview-archive {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.interview-archive__header {
+  margin: 30px auto;
+}
+
+.interview-archive__label {
+  color: #888;
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0.25rem;
+}
+
+.interview-archive__des-box {
+  margin-top: 15px;
+  padding: 1rem 0.5rem;
+  border: 1px solid #333;
+}
+
+.interview-archive__description {
+  color: #555;
+  font-size: 15px;
+  text-align: center;
+}
+
+.interview-archive__count {
+  margin-bottom: 1rem;
+  color: #888;
+  text-align: right;
+}
+
+.interview-archive__list {
+  border-top: 1px solid #111;
+}
+
+.interview-archive__item {
+  border-bottom: 1px solid #111;
+}
+
+.interview-archive__link {
+  display: flex;
+  align-items: center;
+  column-gap: 5%;
+  padding: 20px 1rem 20px 0;
+  transition: padding 0.3s ease;
+}
+
+a.interview-archive__link:hover {
+  padding-left: 15px;
+}
+
+.interview-archive__category {
+  min-width: 100px;
+  border-radius: 25px;
+  background-color: rgb(186 238 66 / 31%);
+  color: #004b00;
+  text-align: center;
+}
+
+.interview-archive__date {
+  flex: 0 0 auto;
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.interview-archive__item-title {
+  font-family: "Noto Serif KR", serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.interview-archive__message {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.interview-archive__pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.interview-archive__page-button {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #111;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.interview-archive__page-button.active {
+  background: #111;
+  color: #fff;
+}
+
+.interview-archive__page-button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.interview-archive__page-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.interview-archive__back {
+  display: inline-block;
+  margin-top: 2rem;
+}
+
+.interview-archive__back:focus-visible,
+a.interview-archive__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .interview-archive {
+    width: calc(100% - 32px);
+    margin-top: 40px;
+  }
+
+  .interview-archive__link {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .interview-archive__category {
+    min-width: 80px;
+  }
+
+  .interview-archive__item-title {
+    flex-basis: 100%;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interview-archive__link {
+    transition: none;
+  }
+}

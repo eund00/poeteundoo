@@ -209,19 +209,6 @@ async function initMonthDiarySlider() {
         link.appendChild(background);
       }
 
-      const meta = document.createElement("div");
-      meta.className = "work-card__meta";
-
-      const date = document.createElement("time");
-      date.className = "work-card__publication";
-      date.dateTime = diary.diary_date;
-      const [year, month, day] = diary.diary_date.split("-").map(Number);
-      date.textContent = new Date(year, month - 1, day).toLocaleDateString(
-        "ko-KR",
-      );
-
-      meta.appendChild(date);
-
       const title = document.createElement("h3");
       title.className = "work-card__title";
       title.textContent = diary.title;
@@ -238,7 +225,7 @@ async function initMonthDiarySlider() {
         : "사진이 담긴 일기입니다.";
       excerpt.textContent = diary.card_excerpt?.trim() || generatedExcerpt;
 
-      link.append(meta, title, excerpt);
+      link.append(title, excerpt);
       card.appendChild(link);
       fragment.appendChild(card);
     });
@@ -300,8 +287,9 @@ function getInterviewTimestamp(value) {
 
 async function initInterviewList() {
   const interviewList = document.getElementById("interview-list");
+  const interviewPagination = document.getElementById("interview-pagination");
 
-  if (!interviewList) return;
+  if (!interviewList || !interviewPagination) return;
 
   try {
     const db = window.supabase.createClient(
@@ -322,36 +310,113 @@ async function initInterviewList() {
       return getInterviewTimestamp(b.date) - getInterviewTimestamp(a.date);
     });
 
-    const fragment = document.createDocumentFragment();
+    const mobileInterviewQuery = window.matchMedia("(max-width: 550px)");
+    let itemsPerPage = mobileInterviewQuery.matches ? 3 : 5;
+    let currentPage = 1;
+    let firstPageHeight = null;
 
-    interviews.forEach((interview) => {
-      const li = document.createElement("li");
-      li.className = "interview-item";
+    function renderInterviewPage() {
+      const totalPages = Math.ceil(interviews.length / itemsPerPage);
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const fragment = document.createDocumentFragment();
 
-      const a = document.createElement("a");
-      a.href = interview.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
+      interviews
+        .slice(startIndex, startIndex + itemsPerPage)
+        .forEach((interview) => {
+          const li = document.createElement("li");
+          li.className = "interview-item";
 
-      const date = document.createElement("span");
-      date.className = "interview-item__date";
-      date.textContent = interview.date;
+          const a = document.createElement("a");
+          a.href = interview.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
 
-      const category = document.createElement("span");
-      category.className = "interview-item__category";
-      category.textContent = interview.category;
+          const date = document.createElement("span");
+          date.className = "interview-item__date";
+          date.textContent = interview.date;
 
-      const title = document.createElement("strong");
-      title.className = "interview-item__title";
-      title.textContent = interview.title;
+          const category = document.createElement("span");
+          category.className = "interview-item__category";
+          category.textContent = interview.category;
 
-      a.append(date, category, title);
-      li.appendChild(a);
+          const title = document.createElement("strong");
+          title.className = "interview-item__title";
+          title.textContent = interview.title;
 
-      fragment.appendChild(li);
+          a.append(date, category, title);
+          li.appendChild(a);
+          fragment.appendChild(li);
+        });
+
+      interviewList.replaceChildren(fragment);
+
+      if (currentPage === 1 && totalPages > 1 && firstPageHeight === null) {
+        firstPageHeight = interviewList.getBoundingClientRect().height;
+        interviewList.style.minHeight = `${firstPageHeight}px`;
+      }
+
+      const paginationFragment = document.createDocumentFragment();
+      if (totalPages > 1) {
+        const previousButton = document.createElement("button");
+        previousButton.type = "button";
+        previousButton.className = "interview-page-button";
+        previousButton.dataset.page = String(currentPage - 1);
+        previousButton.setAttribute("aria-label", "이전 페이지");
+        previousButton.textContent = "‹";
+        previousButton.disabled = currentPage === 1;
+        paginationFragment.appendChild(previousButton);
+
+        for (let page = 1; page <= totalPages; page += 1) {
+          const pageButton = document.createElement("button");
+          pageButton.type = "button";
+          pageButton.className = "interview-page-button";
+          pageButton.dataset.page = String(page);
+          pageButton.textContent = String(page);
+
+          if (page === currentPage) {
+            pageButton.classList.add("active");
+            pageButton.setAttribute("aria-current", "page");
+          }
+
+          paginationFragment.appendChild(pageButton);
+        }
+
+        const nextButton = document.createElement("button");
+        nextButton.type = "button";
+        nextButton.className = "interview-page-button";
+        nextButton.dataset.page = String(currentPage + 1);
+        nextButton.setAttribute("aria-label", "다음 페이지");
+        nextButton.textContent = "›";
+        nextButton.disabled = currentPage === totalPages;
+        paginationFragment.appendChild(nextButton);
+      }
+
+      interviewPagination.replaceChildren(paginationFragment);
+    }
+
+    mobileInterviewQuery.addEventListener("change", (event) => {
+      itemsPerPage = event.matches ? 3 : 5;
+      currentPage = 1;
+      firstPageHeight = null;
+      interviewList.style.minHeight = "";
+      renderInterviewPage();
     });
 
-    interviewList.replaceChildren(fragment);
+    interviewPagination.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const button = event.target.closest("button[data-page]");
+      if (!button || button.disabled) return;
+
+      const page = Number(button.dataset.page);
+      const totalPages = Math.ceil(interviews.length / itemsPerPage);
+      if (!Number.isInteger(page) || page < 1 || page > totalPages) return;
+
+      currentPage = page;
+      renderInterviewPage();
+    });
+
+    renderInterviewPage();
   } catch (error) {
     console.error("인터뷰 목록 오류:", error);
   }

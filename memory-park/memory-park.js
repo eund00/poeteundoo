@@ -189,10 +189,11 @@
 6. CARD CLICK EVENT
   ======================================== */
 
-  memoryList.addEventListener("click", (event) => {
-    const card = event.target.closest("[data-memory-index]");
-
-    if (!card) return;
+  function activateCard(card) {
+    if (memoryList.closest(".memory-slider")) {
+      window.location.href = "memory-park/memory-park.html";
+      return;
+    }
 
     const index = Number(card.dataset.memoryIndex);
     const item = memoryItems[index];
@@ -200,6 +201,14 @@
     if (item) {
       openModal(item);
     }
+  }
+
+  memoryList.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-memory-index]");
+
+    if (!card) return;
+
+    activateCard(card);
   });
 
   /* ========================================
@@ -213,13 +222,7 @@
 
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-
-      const index = Number(card.dataset.memoryIndex);
-      const item = memoryItems[index];
-
-      if (item) {
-        openModal(item);
-      }
+      activateCard(card);
     }
   });
 

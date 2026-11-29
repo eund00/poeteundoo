@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="keywords"
+      content="포엠피플 이은주시인 은듀닷컴 월간 소식지 이은주 시인"
+    />
+    <meta
+      name="description"
+      content="한 달 동안의 소식과 이야기를 모아두었습니다."
+    />
+
+    <title>월간 소식지 : 은듀닷컴</title>
+
+    <link rel="icon" type="image/png" href="../img/favicon.png" />
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="month-diary-list.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dongle&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gaegu&family=Gothic+A1&family=IBM+Plex+Sans+KR&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script src="month-diary-list.js" defer></script>
+    <script src="../assets/js/common.js" defer></script>
+  </head>
+
+  <body>
+    <div id="shared-header"></div>
+
+    <main class="month-diary-archive">
+      <section
+        class="month-diary-archive__inner"
+        aria-labelledby="month-diary-title"
+      >
+        <header class="month-diary-archive__header">
+          <p class="month-diary-archive__label" id="month-diary-title">
+            📔 월간 소식지
+          </p>
+          <div class="month-diary-archive__des-box">
+            <p class="month-diary-archive__description">
+              한 달 동안의 소식과 이야기를 차곡차곡 모았어요.
+            </p>
+          </div>
+        </header>
+
+        <p class="month-diary-archive__count" aria-live="polite">
+          <span id="month-diary-count">불러오는 중...</span>
+        </p>
+
+        <ul
+          class="month-diary-archive__list"
+          id="month-diary-list"
+          aria-live="polite"
+        >
+          <li class="month-diary-archive__message">
+            소식지를 불러오는 중이에요.
+          </li>
+        </ul>
+
+        <nav
+          class="month-diary-archive__pagination"
+          id="month-diary-pagination"
+          aria-label="월간 소식지 페이지"
+        ></nav>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__name">LEE EUN JOO</p>
+        <p class="footer__copyright">© 2026 Lee Eun Joo</p>
+      </div>
+    </footer>
+  </body>
+</html>

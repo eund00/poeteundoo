@@ -1,0 +1,172 @@
+.month-diary-archive__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+.month-diary-archive__header {
+  margin: 30px auto;
+}
+
+.month-diary-archive__label {
+  color: #888;
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0.25rem;
+}
+
+.month-diary-archive__des-box {
+  margin-top: 15px;
+  padding: 1rem 0.5rem;
+  border: 1px solid #333;
+}
+
+.month-diary-archive__description {
+  color: #333;
+  font-size: 15px;
+  text-align: center;
+}
+
+.month-diary-archive__count {
+  margin-bottom: 1rem;
+  color: #888;
+  text-align: right;
+}
+
+.month-diary-archive__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.month-diary-archive__item {
+  aspect-ratio: 2 / 3;
+  min-width: 0;
+  border: 1px solid #111;
+  background-color: #fff;
+}
+
+.month-diary-archive__link {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.month-diary-archive__link:hover {
+  background-color: #111;
+  color: #f7f6f2;
+}
+
+.month-diary-archive__background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.month-diary-archive__title {
+  padding: 0 1.5rem;
+  color: rgb(255 255 255 / 70%);
+  font-size: 2.2rem;
+  line-height: 2;
+}
+
+.month-diary-archive__excerpt {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  font-size: 1.5rem;
+  color: #fff;
+  font-family:
+    "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background-color: rgb(51 51 51 / 30%);
+  text-align: center;
+}
+
+.month-diary-archive__message {
+  grid-column: 1 / -1;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.month-diary-archive__pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.month-diary-archive__page-button {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #111;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.month-diary-archive__page-button.active {
+  background: #111;
+  color: #fff;
+}
+
+.month-diary-archive__page-button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.month-diary-archive__page-button:focus-visible,
+.month-diary-archive__link:focus-visible,
+.month-diary-archive__back:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.month-diary-archive__back {
+  display: inline-block;
+  margin-top: 2rem;
+}
+
+@media (max-width: 900px) {
+  .month-diary-archive__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .month-diary-archive__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .month-diary-archive__link {
+    padding: 12px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .month-diary-archive__title {
+    display: none;
+  }
+
+  .month-diary-archive__excerpt {
+    min-height: 0;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .month-diary-archive__link {
+    transition: none;
+  }
+}

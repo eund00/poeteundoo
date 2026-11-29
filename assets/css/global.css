@@ -123,13 +123,14 @@ button {
 main {
   overflow: hidden;
   margin-top: 70px;
+  margin-bottom: 5rem;
 }
 
 .section-header {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: 30px;
+  margin-bottom: 1rem;
 }
 
 .section-header__label {
@@ -818,10 +819,6 @@ body.menu-open {
   .about__inner {
     min-height: 500px;
   }
-
-  .interview {
-    margin-top: 50px !important;
-  }
 }
 
 /* 모바일 */
@@ -862,17 +859,6 @@ body.menu-open {
 
   .hero__title {
     font-size: 2rem;
-  }
-
-  /* 섹션 제목 */
-
-  .section-header {
-    display: block;
-    margin-bottom: 40px;
-  }
-
-  .section-header__title {
-    margin-top: 15px;
   }
 
   /* 작가 소개 */

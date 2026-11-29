@@ -175,11 +175,18 @@ async function loadTVChannels() {
       throw error;
     }
 
-    tvChannels = (data || []).map((channel) => ({
-      channel: channel.channel,
-      name: channel.name,
-      videoId: channel.video_id,
-    }));
+    tvChannels = (data || []).map((channel) => {
+      const sortOrder = Number(channel.sort_order);
+
+      return {
+        channel:
+          Number.isSafeInteger(sortOrder) && sortOrder > 0
+            ? `CHANNEL ${String(sortOrder).padStart(2, "0")}`
+            : "CHANNEL --",
+        name: channel.name,
+        videoId: channel.video_id,
+      };
+    });
 
     if (!Array.isArray(tvChannels) || tvChannels.length === 0) {
       throw new Error("채널 데이터가 비어 있습니다.");
