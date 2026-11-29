@@ -1512,7 +1512,7 @@
           statusEl.style.color = "var(--accent-dark)";
 
           const { error: uploadError } = await sb.storage
-            .from(DIARY_STORAGE_BUCKET)
+            .from(STORAGE_BUCKET)
             .upload(fileName, file, {
               cacheControl: "3600",
               upsert: false,
