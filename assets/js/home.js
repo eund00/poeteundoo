@@ -193,16 +193,16 @@ async function initMonthDiarySlider() {
     const fragment = document.createDocumentFragment();
     diaries.forEach((diary) => {
       const card = document.createElement("article");
-      card.className = "work-card swiper-slide";
+      card.className = "month-card swiper-slide";
 
       const link = document.createElement("a");
-      link.className = "work-card__link";
+      link.className = "month-card__link";
       link.href = `month-diary/month-diary-detail.html?id=${encodeURIComponent(diary.id)}`;
 
       const backgroundUrl = diary.background_image?.trim();
       if (backgroundUrl && /^https?:\/\//i.test(backgroundUrl)) {
         const background = document.createElement("img");
-        background.className = "work-card__background";
+        background.className = "month-card__background";
         background.src = backgroundUrl;
         background.alt = "";
         background.draggable = false;
@@ -210,7 +210,7 @@ async function initMonthDiarySlider() {
       }
 
       const title = document.createElement("h3");
-      title.className = "work-card__title";
+      title.className = "month-card__title";
       title.textContent = diary.title;
 
       const content = document.createElement("div");
@@ -218,7 +218,7 @@ async function initMonthDiarySlider() {
         USE_PROFILES: { html: true },
       });
       const excerpt = document.createElement("p");
-      excerpt.className = "work-card__excerpt";
+      excerpt.className = "month-card__excerpt";
       const excerptText = content.textContent.trim().replace(/\s+/g, " ");
       const generatedExcerpt = excerptText
         ? `${excerptText.slice(0, 100)}${excerptText.length > 100 ? "…" : ""}`
