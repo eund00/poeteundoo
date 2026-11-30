@@ -17,7 +17,8 @@
 }
 
 .month-diary-detail__inner {
-  width: min(750px, calc(100% - 48px));
+  width: calc(100% - 1.8rem);
+  max-width: 650px;
   margin: 0 auto;
   position: relative;
   z-index: 99;
@@ -40,7 +41,7 @@
 }
 
 .month-diary-entry {
-  padding: clamp(24px, 5vw, 64px);
+  padding: 1.8rem;
   border: 1px solid #111;
   background-color: #fff;
 }
