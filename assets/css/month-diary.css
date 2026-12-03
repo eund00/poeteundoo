@@ -2,6 +2,7 @@
   min-height: 60vh;
   padding: 3rem 0 6rem;
   background-color: #f7f6f2;
+  background-attachment: fixed;
 }
 
 .month-diary-detail::before {
