@@ -452,7 +452,7 @@
 }
 
 .month-card__background {
-  opacity: 1;
+  opacity: 0.6;
 }
 
 .month-card__title {
@@ -466,6 +466,12 @@
   font-family:
     "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   opacity: 1;
+  border: 1px solid #111;
+  font-size: 1rem;
+  /* font-weight: bold; */
+  text-align: center;
+  color: #111;
+  background-color: hsl(0deg 0% 100% / 70%);
 }
 
 /* 슬라이더 버튼 */
