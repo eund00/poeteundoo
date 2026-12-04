@@ -84,12 +84,12 @@
   top: 1.5rem;
   left: 1.5rem;
   right: 1.5rem;
-  font-size: 1.5rem;
-  color: #fff;
-  font-family:
-    "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  background-color: rgb(51 51 51 / 30%);
-  text-align: center;
+  background-color: hsl(0deg 0% 100% / 70%);
+  color: #111;
+  border: 1px solid #111;
+  font-family: "Malgun Gothic";
+  font-size: 1rem;
+  padding: 0.5rem;
 }
 
 .month-diary-archive__message {
