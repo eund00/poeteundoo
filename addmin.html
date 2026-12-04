@@ -628,7 +628,7 @@
             data-tab="works"
             id="tabWorksBtn"
           >
-            작품 관리 (works)
+            작품 관리
           </button>
           <button
             type="button"
@@ -636,7 +636,7 @@
             data-tab="memory"
             id="tabMemoryBtn"
           >
-            물건기억소 (memory_items)
+            물건기억소
           </button>
           <button type="button" class="tab-btn" data-tab="tv" id="tabTVBtn">
             TV 채널 관리
@@ -955,7 +955,9 @@
                 + 새 채널 추가
               </button>
             </div>
-            <p class="hint">위·아래 버튼으로 채널 순서를 한 칸씩 이동할 수 있습니다.</p>
+            <p class="hint">
+              위·아래 버튼으로 채널 순서를 한 칸씩 이동할 수 있습니다.
+            </p>
             <div id="tvChannelsList" class="works-list">
               <div class="hint">채널 목록을 불러오는 중...</div>
             </div>
@@ -985,7 +987,9 @@
                     readonly
                     placeholder="재생 순서에 따라 자동 지정"
                   />
-                  <div class="hint">CHANNEL 번호는 재생 순서에 따라 자동 지정됩니다.</div>
+                  <div class="hint">
+                    CHANNEL 번호는 재생 순서에 따라 자동 지정됩니다.
+                  </div>
                 </div>
                 <div class="field">
                   <label for="tv-channel-order"
@@ -2421,7 +2425,9 @@
       }
 
       function updateTVChannelLabel() {
-        tvChannelLabelInput.value = getTVChannelLabel(tvChannelOrderInput.value);
+        tvChannelLabelInput.value = getTVChannelLabel(
+          tvChannelOrderInput.value,
+        );
       }
 
       function renderTVChannels() {
@@ -2499,8 +2505,7 @@
 
         try {
           const maxOrder = allTVChannels.reduce(
-            (max, channel) =>
-              Math.max(max, Number(channel.sort_order) || 0),
+            (max, channel) => Math.max(max, Number(channel.sort_order) || 0),
             0,
           );
           const temporaryOrderStart = maxOrder + orderedChannels.length;
@@ -2601,10 +2606,13 @@
           const currentIndex = allTVChannels.findIndex(
             (channel) => String(channel.id) === tvId,
           );
-          const nextIndex =
-            currentIndex + (tvAction === "move-up" ? -1 : 1);
+          const nextIndex = currentIndex + (tvAction === "move-up" ? -1 : 1);
 
-          if (currentIndex < 0 || nextIndex < 0 || nextIndex >= allTVChannels.length) {
+          if (
+            currentIndex < 0 ||
+            nextIndex < 0 ||
+            nextIndex >= allTVChannels.length
+          ) {
             return;
           }
 
