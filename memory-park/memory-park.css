@@ -327,7 +327,6 @@
     grid-template-columns: 1fr;
     max-width: 85%;
     max-height: 70vh;
-    overflow: visible !important;
   }
 
   .memory-modal.is-open {
