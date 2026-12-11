@@ -61,6 +61,7 @@
   font-size: 15px;
   color: #333;
   text-align: center;
+  line-height: 2;
 }
 
 .memory-park__count {

@@ -969,8 +969,15 @@
           <section class="card">
             <div class="section-header">
               <div class="section-title">
-                <h2>새 책 등록</h2>
+                <h2 id="bookFormModeTitle">새 책 등록</h2>
               </div>
+              <button
+                type="button"
+                id="cancelBookEditBtn"
+                class="secondary hidden"
+              >
+                수정 취소
+              </button>
             </div>
 
             <form id="bookForm">
@@ -1496,6 +1503,10 @@
       const bookForm = document.getElementById("bookForm");
       const bookFormStatus = document.getElementById("bookFormStatus");
       const bookSubmitBtn = document.getElementById("bookSubmitBtn");
+      const bookFormModeTitle = document.getElementById("bookFormModeTitle");
+      const cancelBookEditBtn = document.getElementById(
+        "cancelBookEditBtn",
+      );
       const booksListEl = document.getElementById("booksList");
       const booksListTitleEl = document.getElementById("booksListTitle");
       const booksListStatus = document.getElementById("booksListStatus");
@@ -1561,6 +1572,7 @@
       let editingMemId = null;
 
       let allBooks = [];
+      let editingBookId = null;
 
       let allTVChannels = [];
       let editingTVChannelId = null;
@@ -2510,7 +2522,7 @@
         try {
           const { data, error } = await sb
             .from("bookcase_books")
-            .select("id, title, author, isbn, category")
+            .select("id, title, author, isbn, cover_url, category, is_published")
             .order("created_at", { ascending: false });
 
           if (error) throw error;
@@ -2526,29 +2538,7 @@
             return;
           }
 
-          booksListEl.innerHTML = allBooks
-            .map((book) => {
-              const categoryLabel =
-                book.category === "read" ? "읽은 책" : "읽을 책";
-              const author = book.author
-                ? `<span class="work-sub">${escapeHtml(book.author)}</span>`
-                : "";
-              const isbn = book.isbn
-                ? `<span class="work-sub">ISBN ${escapeHtml(book.isbn)}</span>`
-                : "";
-
-              return `
-                <div class="work-item">
-                  <div class="work-meta">
-                    <span class="work-title">${escapeHtml(book.title)}</span>
-                    ${author}
-                    ${isbn}
-                    <span class="badge-private">${categoryLabel}</span>
-                  </div>
-                </div>
-              `;
-            })
-            .join("");
+          renderBookcaseBooks();
         } catch (error) {
           console.error("책 목록 조회 오류:", error);
           booksListEl.replaceChildren();
@@ -2559,6 +2549,101 @@
           );
         }
       }
+
+      function renderBookcaseBooks() {
+        booksListEl.innerHTML = allBooks
+          .map((book) => {
+            const isEditing = editingBookId === book.id;
+            const categoryLabel =
+              book.category === "read" ? "읽은 책" : "읽을 책";
+            const author = book.author
+              ? `<span class="work-sub">${escapeHtml(book.author)}</span>`
+              : "";
+            const isbn = book.isbn
+              ? `<span class="work-sub">ISBN ${escapeHtml(book.isbn)}</span>`
+              : "";
+
+            return `
+              <div class="work-item ${isEditing ? "editing" : ""}">
+                <div class="work-meta">
+                  <span class="work-title">${escapeHtml(book.title)}</span>
+                  ${author}
+                  ${isbn}
+                  <span class="badge-private">${categoryLabel}</span>
+                </div>
+                <div class="item-actions">
+                  <button type="button" class="secondary" onclick="startEditBook('${escapeAttr(book.id)}')">수정</button>
+                  <button type="button" class="danger" onclick="deleteBook('${escapeAttr(book.id)}')">삭제</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      window.startEditBook = function (id) {
+        const target = allBooks.find((book) => String(book.id) === String(id));
+        if (!target) return;
+
+        editingBookId = target.id;
+        bookFormModeTitle.textContent = `책 수정 중 · ${target.title}`;
+        cancelBookEditBtn.classList.remove("hidden");
+        bookSubmitBtn.textContent = "수정 내용 저장하기";
+        bookFormStatus.className = "status";
+
+        document.getElementById("book-title").value = target.title || "";
+        document.getElementById("book-author").value = target.author || "";
+        document.getElementById("book-isbn").value = target.isbn || "";
+        document.getElementById("book-category").value =
+          target.category === "read" ? "read" : "to-read";
+        document.getElementById("book-cover").value = target.cover_url || "";
+
+        renderBookcaseBooks();
+        bookFormModeTitle.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+
+      function resetBookToCreateMode() {
+        editingBookId = null;
+        bookFormModeTitle.textContent = "새 책 등록";
+        cancelBookEditBtn.classList.add("hidden");
+        bookSubmitBtn.textContent = "책 등록하기";
+        bookForm.reset();
+        renderBookcaseBooks();
+      }
+
+      cancelBookEditBtn.addEventListener("click", () => {
+        bookFormStatus.className = "status";
+        resetBookToCreateMode();
+      });
+
+      window.deleteBook = async function (id) {
+        const target = allBooks.find((book) => String(book.id) === String(id));
+        const label = target ? `「${target.title}」` : id;
+        if (
+          !confirm(
+            `정말 ${label} 책을 삭제할까요?\n삭제 후에는 복구할 수 없습니다.`,
+          )
+        ) {
+          return;
+        }
+
+        try {
+          const { error } = await sb
+            .from("bookcase_books")
+            .delete()
+            .eq("id", id);
+          if (error) throw error;
+
+          if (String(editingBookId) === String(id)) {
+            resetBookToCreateMode();
+          }
+          await loadBookcaseBooks();
+          showStatus(booksListStatus, `${label} 책을 삭제했습니다.`);
+        } catch (error) {
+          console.error("책 삭제 오류:", error);
+          showStatus(booksListStatus, `삭제 오류: ${error.message}`, true);
+        }
+      };
 
       bookForm.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -2579,25 +2664,55 @@
           isbn: document.getElementById("book-isbn").value.trim() || null,
           cover_url: coverUrl || null,
           category: document.getElementById("book-category").value,
-          is_published: true,
         };
 
         bookSubmitBtn.disabled = true;
-        bookSubmitBtn.textContent = "책을 등록하는 중...";
+        const isEditing = editingBookId !== null;
+        bookSubmitBtn.textContent = isEditing
+          ? "수정 사항 저장 중..."
+          : "책을 등록하는 중...";
 
         try {
-          const { error } = await sb.from("bookcase_books").insert([payload]);
+          let error;
+          if (isEditing) {
+            const target = allBooks.find(
+              (book) => String(book.id) === String(editingBookId),
+            );
+            const updateResult = await sb
+              .from("bookcase_books")
+              .update({
+                ...payload,
+                is_published: target?.is_published !== false,
+              })
+              .eq("id", editingBookId);
+            error = updateResult.error;
+          } else {
+            const insertResult = await sb
+              .from("bookcase_books")
+              .insert([{ ...payload, is_published: true }]);
+            error = insertResult.error;
+          }
           if (error) throw error;
 
-          bookForm.reset();
-          showStatus(bookFormStatus, `「${payload.title}」 책을 등록했어요.`);
+          resetBookToCreateMode();
+          showStatus(
+            bookFormStatus,
+            isEditing
+              ? `「${payload.title}」 책을 수정했어요.`
+              : `「${payload.title}」 책을 등록했어요.`,
+          );
           await loadBookcaseBooks();
         } catch (error) {
-          console.error("책 등록 오류:", error);
-          showStatus(bookFormStatus, `등록 오류: ${error.message}`, true);
+          console.error(isEditing ? "책 수정 오류:" : "책 등록 오류:", error);
+          showStatus(
+            bookFormStatus,
+            `${isEditing ? "수정" : "등록"} 오류: ${error.message}`,
+            true,
+          );
         } finally {
           bookSubmitBtn.disabled = false;
-          bookSubmitBtn.textContent = "책 등록하기";
+          bookSubmitBtn.textContent =
+            editingBookId !== null ? "수정 내용 저장하기" : "책 등록하기";
         }
       });
 

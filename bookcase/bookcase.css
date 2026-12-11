@@ -31,6 +31,7 @@
   color: #333;
   font-size: 15px;
   text-align: center;
+  line-height: 2;
 }
 
 .bookcase__tabs {
@@ -115,16 +116,17 @@
 }
 
 .book-card__author {
-  color: #739b73;
+  color: #333;
   font-size: 0.85rem;
 }
 
 .book-card__note {
   margin-top: 0.5rem;
-  color: #ccc;
+  color: #888;
   font-size: 0.9rem;
   line-height: 1.6;
   white-space: pre-wrap;
+  text-align: right;
 }
 
 .bookcase__empty {
