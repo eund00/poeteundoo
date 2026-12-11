@@ -30,6 +30,7 @@ main {
   margin: 100px auto 30px;
   position: relative;
   z-index: 9999;
+  border: 1px solid #111;
 }
 
 .bookcase__header {

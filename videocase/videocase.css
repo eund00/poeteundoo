@@ -32,6 +32,7 @@ main {
   background-color: hsl(0deg 0% 100% / 90%);
   position: relative;
   z-index: 9999;
+  border: 1px solid #111;
 }
 
 .videocase__header {
