@@ -691,7 +691,7 @@ main {
   top: 70px;
   bottom: 0;
   right: 0;
-  z-index: 1001;
+  z-index: 9999999;
   display: flex;
   flex-direction: column;
   width: min(380px, 85%);
@@ -710,6 +710,15 @@ main {
 
 .sidebar.is-open {
   transform: translateX(0);
+}
+
+.sidebar.is-open + .bg {
+  overflow: hidden;
+  filter: blur(2px);
+}
+.sidebar.is-open + main {
+  overflow: hidden;
+  filter: blur(2px);
 }
 
 .sidebar__header {

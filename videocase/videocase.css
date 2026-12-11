@@ -1,3 +1,25 @@
+body .bg {
+  position: relative;
+  background-image: url(https://images.unsplash.com/photo-1539191340972-c0359797f3ab?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+
+body .bg::before {
+  content: "";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+main {
+  margin-bottom: 0;
+}
+
 .videocase-page {
   margin-top: 0;
 }
@@ -5,12 +27,14 @@
 .videocase {
   max-width: 1100px;
   min-height: calc(100vh - 270px);
-  margin: 70px auto 0;
-  padding: 0 10px 40px;
+  margin: 100px auto 30px;
+  padding: 10px 40px;
+  background-color: hsl(0deg 0% 100% / 90%);
+  position: relative;
+  z-index: 9999;
 }
 
 .videocase__header {
-  margin: 30px auto;
   padding-top: 30px;
 }
 
@@ -25,6 +49,7 @@
   margin-top: 15px;
   padding: 1rem 0.5rem;
   border: 1px solid #333;
+  background-color: #fff;
 }
 
 .videocase__description p {
@@ -39,7 +64,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin: 1rem 0;
 }
 
 .videocase__count {
