@@ -742,12 +742,12 @@ main {
 .sidebar__nav a {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 20px 0;
+  gap: 5vw;
   border-bottom: 1px solid #ddd;
   color: #111;
   font-family: Georgia, serif;
   transition: 0.25s ease;
+  padding: 2vw 0;
 }
 
 .sidebar__nav a span {
@@ -757,7 +757,7 @@ main {
 }
 
 .sidebar__nav a p {
-  font-size: 1.5rem;
+  font-size: 1rem;
 }
 
 .sidebar__nav a:hover {

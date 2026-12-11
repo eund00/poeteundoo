@@ -60,7 +60,7 @@
 
 .bookcase__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 24px;
   padding-bottom: 40px;
 }
@@ -124,7 +124,7 @@
 }
 
 .book-card__info h2 {
-  font-size: 1.1rem;
+  font-size: 0.9rem;
   font-weight: 500;
 }
 
@@ -136,7 +136,7 @@
 .book-card__note {
   margin-top: 0.5rem;
   color: #888;
-  font-size: 0.9rem;
+  font-size: 0.7rem;
   line-height: 1.6;
   white-space: pre-wrap;
   text-align: right;
@@ -167,7 +167,7 @@
 
 @media (max-width: 1024px) {
   .bookcase__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -177,7 +177,7 @@
   }
 
   .bookcase__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
 
@@ -196,6 +196,6 @@
   }
 
   .book-card__info h2 {
-    font-size: 1rem;
+    font-size: 0.8rem;
   }
 }
