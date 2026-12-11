@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="읽은 책과 읽을 책을 모아 둔 은듀의 책장입니다."
+    />
+
+    <title>나의 책장 : 은듀닷컴</title>
+
+    <link rel="icon" type="image/png" href="../img/favicon.png" />
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="stylesheet" href="bookcase.css" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dongle&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gaegu&family=Gothic+A1&family=IBM+Plex+Sans+KR&family=Noto+Serif+KR:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div id="shared-header"></div>
+
+    <main class="bookcase-page">
+      <section class="bookcase" aria-labelledby="bookcase-title">
+        <div class="bookcase__header">
+          <p class="bookcase__label">📚 나의 책장</p>
+          <div class="bookcase__description">
+            <p>
+              읽은 책과 앞으로 읽고 싶은 책을 모아 두었어요.<br />
+              한 권씩 천천히 채워 갈게요.
+            </p>
+          </div>
+        </div>
+
+        <h1 class="visually-hidden" id="bookcase-title">나의 책장</h1>
+
+        <div class="bookcase__tabs" role="tablist" aria-label="책 분류">
+          <button
+            class="bookcase__tab is-active"
+            id="read-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="book-list"
+            tabindex="0"
+            data-book-category="read"
+          >
+            읽은 책
+          </button>
+          <button
+            class="bookcase__tab"
+            id="to-read-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="book-list"
+            tabindex="-1"
+            data-book-category="to-read"
+          >
+            읽을 책
+          </button>
+        </div>
+
+        <div class="bookcase__count" id="book-count" aria-live="polite"></div>
+        <div
+          class="bookcase__grid font-a1"
+          id="book-list"
+          role="tabpanel"
+          aria-labelledby="read-tab"
+          tabindex="0"
+        ></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__name">LEE EUN JOO</p>
+        <p class="footer__copyright">© 2026 Lee Eun Joo</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="bookcase.js"></script>
+    <script src="../assets/js/common.js"></script>
+  </body>
+</html>

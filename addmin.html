@@ -638,6 +638,14 @@
           >
             물건기억소
           </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-tab="books"
+            id="tabBooksBtn"
+          >
+            책장 관리
+          </button>
           <button type="button" class="tab-btn" data-tab="tv" id="tabTVBtn">
             TV 채널 관리
           </button>
@@ -944,7 +952,90 @@
           </section>
         </div>
 
-        <!-- ==================== [탭 3] TV 채널 관리 ==================== -->
+        <!-- ==================== [탭 3] 책장 (books) ==================== -->
+        <div id="panel-books" class="hidden">
+          <section class="card">
+            <div class="section-header">
+              <div class="section-title">
+                <h2 id="booksListTitle">등록된 책 목록</h2>
+              </div>
+            </div>
+            <div id="booksList" class="works-list">
+              <div class="hint">책 목록을 불러오는 중...</div>
+            </div>
+            <div id="booksListStatus" class="status"></div>
+          </section>
+
+          <section class="card">
+            <div class="section-header">
+              <div class="section-title">
+                <h2>새 책 등록</h2>
+              </div>
+            </div>
+
+            <form id="bookForm">
+              <div class="row">
+                <div class="field">
+                  <label for="book-title"
+                    >책 제목 <span class="req">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="book-title"
+                    required
+                    maxlength="200"
+                    placeholder="책 제목을 입력하세요"
+                  />
+                </div>
+                <div class="field">
+                  <label for="book-author">지은이</label>
+                  <input
+                    type="text"
+                    id="book-author"
+                    maxlength="200"
+                    placeholder="지은이를 입력하세요"
+                  />
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="book-isbn">ISBN</label>
+                  <input
+                    type="text"
+                    id="book-isbn"
+                    maxlength="20"
+                    placeholder="예: 9791192099620"
+                  />
+                </div>
+                <div class="field">
+                  <label for="book-category"
+                    >분류 <span class="req">*</span></label
+                  >
+                  <select id="book-category" required>
+                    <option value="to-read" selected>읽을 책</option>
+                    <option value="read">읽은 책</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="book-cover">표지 이미지 URL</label>
+                <input
+                  type="url"
+                  id="book-cover"
+                  maxlength="2048"
+                  placeholder="https://..."
+                />
+              </div>
+
+              <button type="submit" id="bookSubmitBtn">책 등록하기</button>
+              <div id="bookFormStatus" class="status"></div>
+            </form>
+          </section>
+        </div>
+
+        <!-- ==================== [탭 4] TV 채널 관리 ==================== -->
         <div id="panel-tv" class="hidden">
           <section class="card">
             <div class="section-header">
@@ -1042,7 +1133,7 @@
           </section>
         </div>
 
-        <!-- ==================== [탭 4] 공지 관리 ==================== -->
+        <!-- ==================== [탭 5] 공지 관리 ==================== -->
         <div id="panel-interviews" class="hidden">
           <section class="card">
             <div class="section-header">
@@ -1133,7 +1224,7 @@
           </section>
         </div>
 
-        <!-- ==================== [탭 5] 월간닷컴 ==================== -->
+        <!-- ==================== [탭 6] 월간닷컴 ==================== -->
         <div id="panel-diaries" class="hidden">
           <section class="card">
             <div class="section-header">
@@ -1364,11 +1455,13 @@
       // 탭 전환 요소
       const tabWorksBtn = document.getElementById("tabWorksBtn");
       const tabMemoryBtn = document.getElementById("tabMemoryBtn");
+      const tabBooksBtn = document.getElementById("tabBooksBtn");
       const tabTVBtn = document.getElementById("tabTVBtn");
       const tabInterviewsBtn = document.getElementById("tabInterviewsBtn");
       const tabDiariesBtn = document.getElementById("tabDiariesBtn");
       const panelWorks = document.getElementById("panel-works");
       const panelMemory = document.getElementById("panel-memory");
+      const panelBooks = document.getElementById("panel-books");
       const panelTV = document.getElementById("panel-tv");
       const panelInterviews = document.getElementById("panel-interviews");
       const panelDiaries = document.getElementById("panel-diaries");
@@ -1398,6 +1491,14 @@
       const cancelMemEditBtn = document.getElementById("cancelMemEditBtn");
       const newMemModeBtn = document.getElementById("newMemModeBtn");
       const memSubmitBtn = document.getElementById("memSubmitBtn");
+
+      // [책장] 요소
+      const bookForm = document.getElementById("bookForm");
+      const bookFormStatus = document.getElementById("bookFormStatus");
+      const bookSubmitBtn = document.getElementById("bookSubmitBtn");
+      const booksListEl = document.getElementById("booksList");
+      const booksListTitleEl = document.getElementById("booksListTitle");
+      const booksListStatus = document.getElementById("booksListStatus");
 
       // [TV 채널 관리] 요소
       const tvChannelForm = document.getElementById("tvChannelForm");
@@ -1458,6 +1559,8 @@
 
       let allMemoryItems = [];
       let editingMemId = null;
+
+      let allBooks = [];
 
       let allTVChannels = [];
       let editingTVChannelId = null;
@@ -1883,16 +1986,19 @@
       function switchTab(tabName) {
         const isWorks = tabName === "works";
         const isMemory = tabName === "memory";
+        const isBooks = tabName === "books";
         const isTV = tabName === "tv";
         const isInterviews = tabName === "interviews";
         const isDiaries = tabName === "diaries";
         tabWorksBtn.classList.toggle("active", isWorks);
         tabMemoryBtn.classList.toggle("active", isMemory);
+        tabBooksBtn.classList.toggle("active", isBooks);
         tabTVBtn.classList.toggle("active", isTV);
         tabInterviewsBtn.classList.toggle("active", isInterviews);
         tabDiariesBtn.classList.toggle("active", isDiaries);
         panelWorks.classList.toggle("hidden", !isWorks);
         panelMemory.classList.toggle("hidden", !isMemory);
+        panelBooks.classList.toggle("hidden", !isBooks);
         panelTV.classList.toggle("hidden", !isTV);
         panelInterviews.classList.toggle("hidden", !isInterviews);
         panelDiaries.classList.toggle("hidden", !isDiaries);
@@ -1900,6 +2006,7 @@
 
       tabWorksBtn.addEventListener("click", () => switchTab("works"));
       tabMemoryBtn.addEventListener("click", () => switchTab("memory"));
+      tabBooksBtn.addEventListener("click", () => switchTab("books"));
       tabTVBtn.addEventListener("click", () => switchTab("tv"));
       tabInterviewsBtn.addEventListener("click", () => switchTab("interviews"));
       tabDiariesBtn.addEventListener("click", () => switchTab("diaries"));
@@ -2395,7 +2502,107 @@
       });
 
       // =========================================================
-      // 3. TV 채널 관리
+      // 3. 책장 관리 (books)
+      // =========================================================
+      async function loadBookcaseBooks() {
+        booksListStatus.className = "status";
+
+        try {
+          const { data, error } = await sb
+            .from("bookcase_books")
+            .select("id, title, author, isbn, category")
+            .order("created_at", { ascending: false });
+
+          if (error) throw error;
+          if (!Array.isArray(data)) {
+            throw new Error("책 목록 데이터 형식이 올바르지 않습니다.");
+          }
+
+          allBooks = data;
+          booksListTitleEl.textContent = `등록된 책 목록 (${allBooks.length}권)`;
+
+          if (allBooks.length === 0) {
+            booksListEl.innerHTML = '<div class="hint">등록된 책이 없습니다.</div>';
+            return;
+          }
+
+          booksListEl.innerHTML = allBooks
+            .map((book) => {
+              const categoryLabel =
+                book.category === "read" ? "읽은 책" : "읽을 책";
+              const author = book.author
+                ? `<span class="work-sub">${escapeHtml(book.author)}</span>`
+                : "";
+              const isbn = book.isbn
+                ? `<span class="work-sub">ISBN ${escapeHtml(book.isbn)}</span>`
+                : "";
+
+              return `
+                <div class="work-item">
+                  <div class="work-meta">
+                    <span class="work-title">${escapeHtml(book.title)}</span>
+                    ${author}
+                    ${isbn}
+                    <span class="badge-private">${categoryLabel}</span>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        } catch (error) {
+          console.error("책 목록 조회 오류:", error);
+          booksListEl.replaceChildren();
+          showStatus(
+            booksListStatus,
+            `책 목록 조회 오류: ${error.message}`,
+            true,
+          );
+        }
+      }
+
+      bookForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const coverUrl = document.getElementById("book-cover").value.trim();
+        if (coverUrl && !/^https?:\/\//i.test(coverUrl)) {
+          showStatus(
+            bookFormStatus,
+            "표지 URL은 http 또는 https 주소를 입력해 주세요.",
+            true,
+          );
+          return;
+        }
+
+        const payload = {
+          title: document.getElementById("book-title").value.trim(),
+          author: document.getElementById("book-author").value.trim() || null,
+          isbn: document.getElementById("book-isbn").value.trim() || null,
+          cover_url: coverUrl || null,
+          category: document.getElementById("book-category").value,
+          is_published: true,
+        };
+
+        bookSubmitBtn.disabled = true;
+        bookSubmitBtn.textContent = "책을 등록하는 중...";
+
+        try {
+          const { error } = await sb.from("bookcase_books").insert([payload]);
+          if (error) throw error;
+
+          bookForm.reset();
+          showStatus(bookFormStatus, `「${payload.title}」 책을 등록했어요.`);
+          await loadBookcaseBooks();
+        } catch (error) {
+          console.error("책 등록 오류:", error);
+          showStatus(bookFormStatus, `등록 오류: ${error.message}`, true);
+        } finally {
+          bookSubmitBtn.disabled = false;
+          bookSubmitBtn.textContent = "책 등록하기";
+        }
+      });
+
+      // =========================================================
+      // 4. TV 채널 관리
       // =========================================================
       async function loadTVChannels() {
         const { data, error } = await sb
@@ -2713,7 +2920,7 @@
       });
 
       // =========================================================
-      // 4. 공지 관리
+      // 5. 공지 관리
       // =========================================================
       function parseInterviewDate(value) {
         const match = /^(\d{4})\.(\d{1,2})\.(\d{1,2})$/.exec(value);
@@ -2912,7 +3119,7 @@
       });
 
       // =========================================================
-      // 5. 월간닷컴 관리
+      // 6. 월간닷컴 관리
       // =========================================================
       function localDateValue(date = new Date()) {
         const year = date.getFullYear();
@@ -3191,6 +3398,7 @@
           logoutBtn.classList.remove("hidden");
           loadWorks();
           loadMemoryItems();
+          loadBookcaseBooks();
           loadTVChannels();
           loadInterviews();
           loadDiaries();
