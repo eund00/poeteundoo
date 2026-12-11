@@ -29,7 +29,7 @@ main {
   background-color: hsl(0deg 0% 100% / 90%);
   margin: 100px auto 30px;
   position: relative;
-  z-index: 9999;
+  z-index: 99;
   border: 1px solid #111;
 }
 
@@ -240,7 +240,7 @@ main {
 
 @media (max-width: 1024px) {
   .bookcase__grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -250,7 +250,7 @@ main {
   }
 
   .bookcase__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 

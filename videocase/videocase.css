@@ -31,7 +31,7 @@ main {
   padding: 10px 40px;
   background-color: hsl(0deg 0% 100% / 90%);
   position: relative;
-  z-index: 9999;
+  z-index: 99;
   border: 1px solid #111;
 }
 
@@ -217,10 +217,6 @@ main {
   .videocase__grid {
     grid-template-columns: repeat(1, minmax(0, 1fr));
     gap: 16px;
-  }
-
-  .video-card__info {
-    display: none;
   }
 }
 
