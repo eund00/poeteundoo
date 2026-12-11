@@ -28,36 +28,59 @@
   <body>
     <div id="shared-header"></div>
 
-    <main class="bookcase-page">
-      <section class="bookcase" aria-labelledby="bookcase-title">
-        <div class="bookcase__header">
-          <p class="bookcase__label">📚 책장</p>
-          <div class="bookcase__description">
-            <p>
-              저의 사이버 책장입니다.<br />
-              제 방의 책장이 감당이 되지 않는대요.<br />
-              아무쪼록 차곡차곡 쌓아볼게요.
-            </p>
+    <div class="bg">
+      <main class="bookcase-page">
+        <section class="bookcase" aria-labelledby="bookcase-title">
+          <div class="bookcase__header">
+            <p class="bookcase__label">📚 책장</p>
+            <div class="bookcase__description">
+              <p>
+                저의 사이버 책장입니다.<br />
+                제 방의 책장이 감당이 되지 않는대요.<br />
+                아무쪼록 차곡차곡 쌓아볼게요.
+              </p>
+            </div>
           </div>
-        </div>
 
-        <h1 class="visually-hidden" id="bookcase-title">나의 책장</h1>
+          <h1 class="visually-hidden" id="bookcase-title">나의 책장</h1>
 
-        <div class="bookcase__toolbar">
-          <div class="bookcase__count" id="book-count" aria-live="polite"></div>
-          <label class="visually-hidden" for="book-category-filter"
-            >분류별로 보기</label
+          <div class="bookcase__toolbar">
+            <div
+              class="bookcase__count"
+              id="book-count"
+              aria-live="polite"
+            ></div>
+            <label class="visually-hidden" for="book-category-filter"
+              >분류별로 보기</label
+            >
+            <select id="book-category-filter" class="bookcase__filter">
+              <option value="all">전체 책</option>
+              <option value="to-read">읽을 책</option>
+              <option value="reading">읽는 책</option>
+              <option value="read">읽은 책</option>
+            </select>
+          </div>
+          <div class="bookcase__grid font-a1" id="book-list" tabindex="0"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="book-dialog" id="book-detail-dialog">
+      <div class="book-dialog__box">
+        <div class="book-dialog__header">
+          <h2 id="book-dialog-label">책 정보</h2>
+          <button
+            type="button"
+            class="book-dialog__close"
+            id="book-dialog-close"
+            aria-label="닫기"
           >
-          <select id="book-category-filter" class="bookcase__filter">
-            <option value="all">전체 책</option>
-            <option value="to-read">읽을 책</option>
-            <option value="reading">읽는 책</option>
-            <option value="read">읽은 책</option>
-          </select>
+            ×
+          </button>
         </div>
-        <div class="bookcase__grid font-a1" id="book-list" tabindex="0"></div>
-      </section>
-    </main>
+        <p class="book-dialog__content" id="book-dialog-content"></p>
+      </div>
+    </dialog>
 
     <footer class="footer">
       <div class="footer__inner">

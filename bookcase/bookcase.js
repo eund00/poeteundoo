@@ -9,15 +9,34 @@
   const bookList = document.getElementById("book-list");
   const count = document.getElementById("book-count");
   const categoryFilter = document.getElementById("book-category-filter");
+  const detailDialog = document.getElementById("book-detail-dialog");
+  const dialogLabel = document.getElementById("book-dialog-label");
+  const dialogContent = document.getElementById("book-dialog-content");
+  const dialogClose = document.getElementById("book-dialog-close");
   let books = [];
 
-  if (!bookList || !count || !categoryFilter) return;
+  if (
+    !bookList ||
+    !count ||
+    !categoryFilter ||
+    !detailDialog ||
+    !dialogLabel ||
+    !dialogContent ||
+    !dialogClose
+  )
+    return;
 
   const categoryLabels = {
     read: "읽은 책",
     reading: "읽는 책",
     "to-read": "읽을 책",
   };
+
+  function openBookDetail(label, content) {
+    dialogLabel.textContent = label;
+    dialogContent.textContent = content;
+    detailDialog.showModal();
+  }
 
   function createBookCard(book) {
     const card = document.createElement("article");
@@ -59,13 +78,25 @@
       info.appendChild(author);
     }
 
-    const details = book.isbn ? [`ISBN ${book.isbn}`] : [];
+    if (book.isbn || book.memo) {
+      const detailParts = [];
+      if (book.isbn) detailParts.push(`ISBN\n${book.isbn}`);
+      if (book.memo) detailParts.push(`메모\n${book.memo}`);
 
-    if (details.length > 0) {
-      const metadata = document.createElement("p");
-      metadata.className = "book-card__note";
-      metadata.textContent = details.join("\n");
-      info.appendChild(metadata);
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-label", `${book.title} 상세 내용 보기`);
+
+      const openDetails = () =>
+        openBookDetail(book.title, detailParts.join("\n\n"));
+
+      card.addEventListener("click", openDetails);
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openDetails();
+        }
+      });
     }
 
     card.append(cover, info);
@@ -116,7 +147,7 @@
     try {
       const { data, error } = await supabaseClient
         .from("bookcase_books")
-        .select("title, author, isbn, cover_url, category")
+        .select("title, author, isbn, cover_url, memo, category")
         .eq("is_published", true)
         .order("created_at", { ascending: false });
 
@@ -137,6 +168,10 @@
   }
 
   categoryFilter.addEventListener("change", showBooks);
+  dialogClose.addEventListener("click", () => detailDialog.close());
+  detailDialog.addEventListener("click", (event) => {
+    if (event.target === detailDialog) detailDialog.close();
+  });
 
   showBooks();
   loadBooks();

@@ -14,7 +14,6 @@
   );
 
   const memoryList = document.getElementById("memory-list");
-  const loadingScreen = document.getElementById("memory-loading");
 
   // 메인 페이지에 메모리 영역이 없으면 종료
   if (!memoryList) return;
@@ -243,13 +242,6 @@
   ======================================== */
 
   async function loadMemory() {
-    const loadingStart = Date.now();
-
-    // 로딩 화면 표시
-    if (loadingScreen) {
-      loadingScreen.classList.remove("is-hidden");
-    }
-
     try {
       // visible이 true인 데이터만 최신순(created_at 내림차순)으로 조회
       const { data, error } = await supabaseClient
@@ -270,15 +262,6 @@
           : "",
       }));
 
-      if (loadingScreen) {
-        const elapsed = Date.now() - loadingStart;
-        const remaining = Math.max(0, 2500 - elapsed);
-
-        await new Promise((resolve) => {
-          setTimeout(resolve, remaining);
-        });
-      }
-
       // 카드 생성
       memoryList.innerHTML = memoryItems.length
         ? memoryItems.map((item, index) => createCard(item, index)).join("")
@@ -298,23 +281,9 @@
     } catch (error) {
       console.error("Memory Park:", error);
 
-      if (loadingScreen) {
-        const elapsed = Date.now() - loadingStart;
-        const remaining = Math.max(0, 2500 - elapsed);
-
-        await new Promise((resolve) => {
-          setTimeout(resolve, remaining);
-        });
-      }
-
       memoryList.innerHTML = `
         <p>메모리 파크를 불러오지 못했습니다.</p>
       `;
-    } finally {
-      // 로딩 화면 닫기
-      if (loadingScreen) {
-        loadingScreen.classList.add("is-hidden");
-      }
     }
   }
 

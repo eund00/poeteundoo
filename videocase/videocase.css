@@ -1,0 +1,213 @@
+.videocase-page {
+  margin-top: 0;
+}
+
+.videocase {
+  max-width: 1100px;
+  min-height: calc(100vh - 270px);
+  margin: 70px auto 0;
+  padding: 0 10px 40px;
+}
+
+.videocase__header {
+  margin: 30px auto;
+  padding-top: 30px;
+}
+
+.videocase__label {
+  color: #888;
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0.25rem;
+}
+
+.videocase__description {
+  margin-top: 15px;
+  padding: 1rem 0.5rem;
+  border: 1px solid #333;
+}
+
+.videocase__description p {
+  color: #333;
+  font-size: 15px;
+  text-align: center;
+  line-height: 2;
+}
+
+.videocase__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.videocase__count {
+  min-height: 1.6em;
+  color: #888;
+}
+
+.videocase__filter {
+  border: 1px solid #739b73;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  font-family: "IBM Plex Sans KR", sans-serif;
+  font-weight: 400;
+  padding: 0.2rem 0.5rem;
+}
+
+.videocase__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding-bottom: 40px;
+}
+
+.video-card {
+  min-width: 0;
+  border: 1px solid #111;
+  background: #fff;
+}
+
+.video-card__link {
+  display: block;
+}
+
+.video-card__thumbnail {
+  position: relative;
+  display: grid;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  place-items: center;
+  background: #739b73;
+  color: #fff;
+}
+
+.video-card__badge {
+  position: absolute;
+  z-index: 1;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #739b73;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.video-card__badge--drama {
+  background: #fff;
+  color: #4f6b4f;
+  box-shadow: 0 0 0 1px #739b73;
+}
+
+.video-card__badge--movie {
+  background: #9a6500;
+}
+
+.video-card__badge--cartoon {
+  background: #6c5b91;
+}
+
+.video-card__badge--variety {
+  background: #b45e78;
+}
+
+.video-card__thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-card__thumbnail-fallback {
+  padding: 1rem;
+  font-family: "Noto Serif KR", serif;
+  font-size: 1.2rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.video-card__info {
+  padding: 1rem;
+}
+
+.video-card__info h2 {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.video-card__date {
+  color: #333;
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.video-card__note {
+  margin-top: 0.5rem;
+  color: #888;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  text-align: right;
+}
+
+.videocase__empty {
+  grid-column: 1 / -1;
+  padding: 3rem 1rem;
+  border: 1px dashed #aaa;
+  color: #888;
+  text-align: center;
+}
+
+.videocase__empty p + p {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 1024px) {
+  .videocase__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .videocase__header {
+    margin: 30px 1rem;
+  }
+
+  .videocase__grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .video-card__info {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .videocase__grid {
+    gap: 8px;
+  }
+
+  .video-card__info {
+    padding: 0.65rem;
+  }
+
+  .video-card__info h2 {
+    font-size: 0.8rem;
+  }
+}

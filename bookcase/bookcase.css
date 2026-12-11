@@ -1,3 +1,23 @@
+body .bg {
+  position: relative;
+  background-image: url(https://images.unsplash.com/photo-1588580000645-4562a6d2c839?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+}
+body .bg::before {
+  content: "";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  opacity: 0.5;
+  pointer-events: none;
+}
+main {
+  margin-bottom: 0;
+}
+
 .bookcase-page {
   margin-top: 0;
 }
@@ -5,12 +25,14 @@
 .bookcase {
   max-width: 1100px;
   min-height: calc(100vh - 270px);
-  margin: 70px auto 0;
-  padding: 0 10px 40px;
+  padding: 10px 40px;
+  background-color: hsl(0deg 0% 100% / 90%);
+  margin: 100px auto 30px;
+  position: relative;
+  z-index: 9999;
 }
 
 .bookcase__header {
-  margin: 30px auto;
   padding-top: 30px;
 }
 
@@ -25,6 +47,7 @@
   margin-top: 15px;
   padding: 1rem 0.5rem;
   border: 1px solid #333;
+  background-color: #fff;
 }
 
 .bookcase__description p {
@@ -39,7 +62,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin: 1rem 0;
 }
 
 .bookcase__count {
@@ -120,26 +143,75 @@
 }
 
 .book-card__info {
-  padding: 1rem;
+  padding: 1rem 0.5rem;
 }
 
 .book-card__info h2 {
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: bold;
 }
 
 .book-card__author {
   color: #333;
   font-size: 0.85rem;
+  text-align: right;
+  margin-top: 0.5rem;
 }
 
-.book-card__note {
-  margin-top: 0.5rem;
-  color: #888;
-  font-size: 0.7rem;
-  line-height: 1.6;
+.book-card[role="button"] {
+  cursor: pointer;
+}
+
+.book-card[role="button"]:focus-visible {
+  outline: 2px solid #739b73;
+  outline-offset: 4px;
+}
+
+.book-dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+}
+
+.book-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.book-dialog__box {
+  padding: 24px;
+}
+
+.book-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #111;
+}
+
+.book-dialog__header h2 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.book-dialog__close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.book-dialog__content {
+  margin-top: 20px;
   white-space: pre-wrap;
-  text-align: right;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
 }
 
 .bookcase__empty {

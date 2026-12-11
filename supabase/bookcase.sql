@@ -7,10 +7,14 @@ create table if not exists public.bookcase_books (
   cover_url text check (
     cover_url is null or cover_url ~* '^https?://'
   ),
+  memo text,
   category text not null check (category in ('read', 'reading', 'to-read')),
   is_published boolean not null default true,
   created_at timestamptz not null default now()
 );
+
+alter table public.bookcase_books
+  add column if not exists memo text;
 
 alter table public.bookcase_books
   drop constraint if exists bookcase_books_category_check;
@@ -57,3 +61,26 @@ values (
   'to-read'
 )
 on conflict (isbn) do nothing;
+
+insert into storage.buckets (id, name, public)
+values ('bookCover', 'bookCover', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "Anyone can read book cover images"
+  on storage.objects;
+create policy "Anyone can read book cover images"
+  on storage.objects
+  for select
+  to anon, authenticated
+  using (bucket_id = 'bookCover');
+
+drop policy if exists "Bookcase admins can upload cover images"
+  on storage.objects;
+create policy "Bookcase admins can upload cover images"
+  on storage.objects
+  for insert
+  to authenticated
+  with check (
+    bucket_id = 'bookCover'
+    and public.is_month_diary_admin()
+  );
