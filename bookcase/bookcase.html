@@ -4,12 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta
-      name="description"
-      content="읽은 책과 읽을 책을 모아 둔 은듀의 책장입니다."
-    />
+    <meta name="description" content="사이버 책장입니다." />
 
-    <title>나의 책장 : 은듀닷컴</title>
+    <title>책장 : 은듀닷컴</title>
 
     <link rel="icon" type="image/png" href="../img/favicon.png" />
     <link rel="stylesheet" href="../assets/css/global.css" />
@@ -46,41 +43,19 @@
 
         <h1 class="visually-hidden" id="bookcase-title">나의 책장</h1>
 
-        <div class="bookcase__tabs" role="tablist" aria-label="책 분류">
-          <button
-            class="bookcase__tab is-active"
-            id="read-tab"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="book-list"
-            tabindex="0"
-            data-book-category="read"
+        <div class="bookcase__toolbar">
+          <div class="bookcase__count" id="book-count" aria-live="polite"></div>
+          <label class="visually-hidden" for="book-category-filter"
+            >분류별로 보기</label
           >
-            읽은 책
-          </button>
-          <button
-            class="bookcase__tab"
-            id="to-read-tab"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="book-list"
-            tabindex="-1"
-            data-book-category="to-read"
-          >
-            읽을 책
-          </button>
+          <select id="book-category-filter" class="bookcase__filter">
+            <option value="all">전체 책</option>
+            <option value="to-read">읽을 책</option>
+            <option value="reading">읽는 책</option>
+            <option value="read">읽은 책</option>
+          </select>
         </div>
-
-        <div class="bookcase__count" id="book-count" aria-live="polite"></div>
-        <div
-          class="bookcase__grid font-a1"
-          id="book-list"
-          role="tabpanel"
-          aria-labelledby="read-tab"
-          tabindex="0"
-        ></div>
+        <div class="bookcase__grid font-a1" id="book-list" tabindex="0"></div>
       </section>
     </main>
 

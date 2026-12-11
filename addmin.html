@@ -1021,6 +1021,7 @@
                   >
                   <select id="book-category" required>
                     <option value="to-read" selected>읽을 책</option>
+                    <option value="reading">읽는 책</option>
                     <option value="read">읽은 책</option>
                   </select>
                 </div>
@@ -2554,8 +2555,13 @@
         booksListEl.innerHTML = allBooks
           .map((book) => {
             const isEditing = editingBookId === book.id;
+            const categoryLabels = {
+              read: "읽은 책",
+              reading: "읽는 책",
+              "to-read": "읽을 책",
+            };
             const categoryLabel =
-              book.category === "read" ? "읽은 책" : "읽을 책";
+              categoryLabels[book.category] || categoryLabels.read;
             const author = book.author
               ? `<span class="work-sub">${escapeHtml(book.author)}</span>`
               : "";
@@ -2595,7 +2601,9 @@
         document.getElementById("book-author").value = target.author || "";
         document.getElementById("book-isbn").value = target.isbn || "";
         document.getElementById("book-category").value =
-          target.category === "read" ? "read" : "to-read";
+          target.category === "reading" || target.category === "read"
+            ? target.category
+            : "to-read";
         document.getElementById("book-cover").value = target.cover_url || "";
 
         renderBookcaseBooks();

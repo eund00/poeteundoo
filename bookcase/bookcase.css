@@ -34,39 +34,28 @@
   line-height: 2;
 }
 
-.bookcase__tabs {
+.bookcase__toolbar {
   display: flex;
-  gap: 8px;
-  margin: 0 0 1rem;
-  border-bottom: 1px solid #333;
-}
-
-.bookcase__tab {
-  padding: 0.7rem 1.2rem;
-  border: 1px solid #aaa;
-  border-bottom: 0;
-  background: #fff;
-  color: #777;
-  cursor: pointer;
-}
-
-.bookcase__tab:hover,
-.bookcase__tab:focus-visible {
-  border-color: #739b73;
-  color: #4f6b4f;
-}
-
-.bookcase__tab.is-active {
-  border-color: #739b73;
-  background: #739b73;
-  color: #fff;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
 .bookcase__count {
   min-height: 1.6em;
-  margin-bottom: 1rem;
   color: #888;
-  text-align: right;
+}
+
+.bookcase__filter {
+  border: 1px solid #739b73;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  font-family: "IBM Plex Sans KR", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  padding: 0.2rem 0.5rem;
 }
 
 .bookcase__grid {
@@ -83,12 +72,36 @@
 }
 
 .book-card__cover {
+  position: relative;
   display: grid;
   aspect-ratio: 2 / 3;
   overflow: hidden;
   place-items: center;
   background: #739b73;
   color: #fff;
+}
+
+.book-card__badge {
+  position: absolute;
+  z-index: 1;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #739b73;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.book-card__badge--to-read {
+  background: #fff;
+  color: #4f6b4f;
+  box-shadow: 0 0 0 1px #739b73;
+}
+
+.book-card__badge--reading {
+  background: #9a6500;
 }
 
 .book-card__cover img {

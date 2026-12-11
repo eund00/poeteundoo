@@ -7,10 +7,16 @@ create table if not exists public.bookcase_books (
   cover_url text check (
     cover_url is null or cover_url ~* '^https?://'
   ),
-  category text not null check (category in ('read', 'to-read')),
+  category text not null check (category in ('read', 'reading', 'to-read')),
   is_published boolean not null default true,
   created_at timestamptz not null default now()
 );
+
+alter table public.bookcase_books
+  drop constraint if exists bookcase_books_category_check;
+alter table public.bookcase_books
+  add constraint bookcase_books_category_check
+  check (category in ('read', 'reading', 'to-read'));
 
 alter table public.bookcase_books enable row level security;
 

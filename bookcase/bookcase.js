@@ -6,12 +6,18 @@
     "sb_publishable_hhdmoi0xScMatNS8Nb9ZVA_FG-DQoG-",
   );
 
-  const tabs = Array.from(document.querySelectorAll("[data-book-category]"));
   const bookList = document.getElementById("book-list");
   const count = document.getElementById("book-count");
+  const categoryFilter = document.getElementById("book-category-filter");
   let books = [];
 
-  if (!bookList || !count || tabs.length === 0) return;
+  if (!bookList || !count || !categoryFilter) return;
+
+  const categoryLabels = {
+    read: "읽은 책",
+    reading: "읽는 책",
+    "to-read": "읽을 책",
+  };
 
   function createBookCard(book) {
     const card = document.createElement("article");
@@ -19,6 +25,12 @@
 
     const cover = document.createElement("div");
     cover.className = "book-card__cover";
+
+    const badge = document.createElement("span");
+    const category = categoryLabels[book.category] ? book.category : "read";
+    badge.className = `book-card__badge book-card__badge--${category}`;
+    badge.textContent = categoryLabels[category];
+    cover.appendChild(badge);
 
     if (book.cover) {
       const image = document.createElement("img");
@@ -60,41 +72,34 @@
     return card;
   }
 
-  function showCategory(category) {
-    const categoryBooks = books.filter((book) => book.category === category);
-    const isRead = category === "read";
+  function showBooks() {
+    const selectedCategory = categoryFilter.value;
+    const visibleBooks =
+      selectedCategory === "all"
+        ? books
+        : books.filter((book) => book.category === selectedCategory);
 
-    tabs.forEach((tab) => {
-      const isSelected = tab.dataset.bookCategory === category;
-      tab.classList.toggle("is-active", isSelected);
-      tab.setAttribute("aria-selected", String(isSelected));
-      tab.tabIndex = isSelected ? 0 : -1;
-    });
+    count.textContent = `${visibleBooks.length}권`;
 
-    bookList.setAttribute(
-      "aria-labelledby",
-      isRead ? "read-tab" : "to-read-tab",
-    );
-    count.textContent = `${categoryBooks.length}권`;
-
-    if (categoryBooks.length === 0) {
+    if (visibleBooks.length === 0) {
       const empty = document.createElement("div");
       empty.className = "bookcase__empty";
 
       const message = document.createElement("p");
-      message.textContent = isRead
-        ? "아직 읽은 책을 기록하지 않았어요."
-        : "읽고 싶은 책을 천천히 담아 둘게요.";
+      message.textContent =
+        selectedCategory === "all"
+          ? "아직 책이 아직 없네요, 쩝…."
+          : `${categoryLabels[selectedCategory]}이 아직 없네요….`;
 
       const hint = document.createElement("p");
-      hint.textContent = "책 목록을 추가하면 이곳에 표시됩니다.";
+      hint.textContent = "😓";
 
       empty.append(message, hint);
       bookList.replaceChildren(empty);
       return;
     }
 
-    bookList.replaceChildren(...categoryBooks.map(createBookCard));
+    bookList.replaceChildren(...visibleBooks.map(createBookCard));
   }
 
   function showLoadError() {
@@ -124,42 +129,15 @@
         ...book,
         cover: book.cover_url,
       }));
-      showCategory(
-        tabs.find((tab) => tab.getAttribute("aria-selected") === "true")
-          ?.dataset.bookCategory || "read",
-      );
+      showBooks();
     } catch (error) {
       console.error("책장 목록을 불러오지 못했습니다.", error);
       showLoadError();
     }
   }
 
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => {
-      showCategory(tab.dataset.bookCategory);
-    });
+  categoryFilter.addEventListener("change", showBooks);
 
-    tab.addEventListener("keydown", (event) => {
-      let nextIndex = index;
-
-      if (event.key === "ArrowRight") {
-        nextIndex = (index + 1) % tabs.length;
-      } else if (event.key === "ArrowLeft") {
-        nextIndex = (index - 1 + tabs.length) % tabs.length;
-      } else if (event.key === "Home") {
-        nextIndex = 0;
-      } else if (event.key === "End") {
-        nextIndex = tabs.length - 1;
-      } else {
-        return;
-      }
-
-      event.preventDefault();
-      tabs[nextIndex].focus();
-      showCategory(tabs[nextIndex].dataset.bookCategory);
-    });
-  });
-
-  showCategory("read");
+  showBooks();
   loadBooks();
 })();
