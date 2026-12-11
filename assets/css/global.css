@@ -724,6 +724,9 @@ main {
 
 .sidebar__header span {
   font-size: 0.8rem;
+  font-family: "Gothic A1", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .sidebar__close {
@@ -742,12 +745,11 @@ main {
 .sidebar__nav a {
   display: flex;
   align-items: center;
-  gap: 5vw;
   border-bottom: 1px solid #ddd;
   color: #111;
   font-family: Georgia, serif;
   transition: 0.25s ease;
-  padding: 2vw 0;
+  padding: clamp(0px, 5vw, 15px) 0;
 }
 
 .sidebar__nav a span {
@@ -758,6 +760,9 @@ main {
 
 .sidebar__nav a p {
   font-size: 1rem;
+  font-family: "IBM Plex Sans KR", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .sidebar__nav a:hover {
