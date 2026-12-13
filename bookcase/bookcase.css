@@ -19,7 +19,13 @@ main {
 }
 
 .bookcase-page {
-  margin-top: 0;
+  margin: 0 10vw;
+}
+
+@media (max-width: 680px) {
+  .bookcase-page {
+    margin: 0 3vw;
+  }
 }
 
 .bookcase {
@@ -76,7 +82,6 @@ main {
   background: #fff;
   color: #333;
   cursor: pointer;
-  font-family: "IBM Plex Sans KR", sans-serif;
   font-weight: 400;
   font-style: normal;
   padding: 0.2rem 0.5rem;
@@ -137,13 +142,13 @@ main {
 
 .book-card__cover-fallback {
   padding: 1rem;
-  font-family: "Noto Serif KR", serif;
   font-size: 1.4rem;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
 .book-card__info {
+  display: none;
   padding: 1rem 0.5rem;
 }
 
@@ -169,19 +174,20 @@ main {
 }
 
 .book-dialog {
-  width: min(440px, calc(100% - 32px));
-  padding: 0;
+  width: min(450px, calc(100% - 32px));
   border: 1px solid #111;
-  background: #fff;
-  color: #111;
+  max-height: 55%;
+  overflow-x: hidden;
+  padding: 1.8rem;
+}
+
+body:has(.book-dialog[open]) {
+  overflow: hidden;
+  filter: blur(1px) brightness(0.8);
 }
 
 .book-dialog::backdrop {
   background: rgb(0 0 0 / 45%);
-}
-
-.book-dialog__box {
-  padding: 24px;
 }
 
 .book-dialog__header {
@@ -194,8 +200,9 @@ main {
 }
 
 .book-dialog__header h2 {
-  font-size: 1rem;
-  font-weight: 500;
+  font-family: "Chiron Sung HK", serif;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .book-dialog__close {
@@ -209,10 +216,35 @@ main {
 }
 
 .book-dialog__content {
-  margin-top: 20px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.8rem;
+}
+
+.book-dialog__content[hidden] {
+  display: none;
+}
+
+.book-dialog__item {
+  margin: 0;
   line-height: 1.8;
+}
+
+.book-dialog__item--memo {
+  white-space: pre-wrap;
+  text-indent: 1rem;
+  overflow-wrap: anywhere;
+  letter-spacing: 1.5px;
+  text-align: justify;
+}
+
+.book-dialog__item--period {
+  text-align: right;
+}
+
+.book-dialog__item--isbn {
+  overflow-wrap: anywhere;
+  color: #7b7b7b;
 }
 
 .bookcase__empty {

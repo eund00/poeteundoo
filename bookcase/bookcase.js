@@ -31,10 +31,35 @@
     reading: "읽는 책",
     "to-read": "읽을 책",
   };
+  const seasonOrder = ["봄", "여름", "가을", "겨울"];
 
-  function openBookDetail(label, content) {
+  function compareBookPeriod(a, b) {
+    const aToRead = a.category === "to-read";
+    const bToRead = b.category === "to-read";
+    if (aToRead !== bToRead) return aToRead ? -1 : 1;
+
+    const aSeason = seasonOrder.indexOf(a.book_season);
+    const bSeason = seasonOrder.indexOf(b.book_season);
+    const aHasPeriod = Number.isInteger(a.book_year) && aSeason !== -1;
+    const bHasPeriod = Number.isInteger(b.book_year) && bSeason !== -1;
+
+    if (aHasPeriod !== bHasPeriod) return aHasPeriod ? -1 : 1;
+    if (!aHasPeriod) return 0;
+
+    return b.book_year - a.book_year || bSeason - aSeason;
+  }
+
+  function openBookDetail(label, details) {
     dialogLabel.textContent = label;
-    dialogContent.textContent = content;
+    dialogLabel.title = label;
+    const detailElements = details.map(({ key, value }) => {
+      const item = document.createElement("p");
+      item.className = `book-dialog__item book-dialog__item--${key}`;
+      item.textContent = value;
+      return item;
+    });
+    dialogContent.replaceChildren(...detailElements);
+    dialogContent.hidden = details.length === 0;
     detailDialog.showModal();
   }
 
@@ -78,17 +103,46 @@
       info.appendChild(author);
     }
 
-    if (book.isbn || book.memo) {
+    if (
+      book.book_year ||
+      book.book_season ||
+      book.author ||
+      book.publisher ||
+      book.isbn ||
+      book.memo
+    ) {
       const detailParts = [];
-      if (book.isbn) detailParts.push(`ISBN\n${book.isbn}`);
-      if (book.memo) detailParts.push(`메모\n${book.memo}`);
+      if (book.memo) {
+        detailParts.push({ key: "memo", value: book.memo });
+      }
+      if (book.book_year && book.book_season) {
+        detailParts.push({
+          key: "period",
+          value: `${book.book_year}년 ${book.book_season}`,
+        });
+      }
+      if (book.isbn) {
+        detailParts.push({
+          key: "isbn",
+          value: `📚 ISBN ${book.isbn}`,
+        });
+      }
 
       card.setAttribute("role", "button");
       card.setAttribute("tabindex", "0");
       card.setAttribute("aria-label", `${book.title} 상세 내용 보기`);
 
-      const openDetails = () =>
-        openBookDetail(book.title, detailParts.join("\n\n"));
+      const openDetails = () => {
+        const dialogTitle = [
+          book.title,
+          book.author ? `· ${book.author}` : "",
+          book.publisher ? `(${book.publisher})` : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        openBookDetail(dialogTitle, detailParts);
+      };
 
       card.addEventListener("click", openDetails);
       card.addEventListener("keydown", (event) => {
@@ -147,7 +201,9 @@
     try {
       const { data, error } = await supabaseClient
         .from("bookcase_books")
-        .select("title, author, isbn, cover_url, memo, category")
+        .select(
+          "title, author, publisher, book_year, book_season, isbn, cover_url, memo, category",
+        )
         .eq("is_published", true)
         .order("created_at", { ascending: false });
 
@@ -156,10 +212,12 @@
         throw new Error("책 목록 데이터 형식이 올바르지 않습니다.");
       }
 
-      books = data.map((book) => ({
-        ...book,
-        cover: book.cover_url,
-      }));
+      books = data
+        .map((book) => ({
+          ...book,
+          cover: book.cover_url,
+        }))
+        .sort(compareBookPeriod);
       showBooks();
     } catch (error) {
       console.error("책장 목록을 불러오지 못했습니다.", error);

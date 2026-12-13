@@ -1036,6 +1036,37 @@
               </div>
 
               <div class="field">
+                <label for="book-publisher">출판사</label>
+                <input
+                  type="text"
+                  id="book-publisher"
+                  maxlength="200"
+                  placeholder="출판사를 입력하세요"
+                />
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="book-year">연도 <span class="req">*</span></label>
+                  <select id="book-year" required>
+                    <option value="" selected disabled>연도 선택</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="book-season"
+                    >계절 <span class="req">*</span></label
+                  >
+                  <select id="book-season" required>
+                    <option value="" selected disabled>계절 선택</option>
+                    <option value="봄">봄</option>
+                    <option value="여름">여름</option>
+                    <option value="가을">가을</option>
+                    <option value="겨울">겨울</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
                 <label for="book-cover-file"
                   >표지 이미지 (bookCover 버킷 자동 업로드)</label
                 >
@@ -1114,11 +1145,7 @@
                   <label for="video-date"
                     >작성 날짜 <span class="req">*</span></label
                   >
-                  <input
-                    type="date"
-                    id="video-date"
-                    required
-                  />
+                  <input type="date" id="video-date" required />
                 </div>
               </div>
 
@@ -1637,21 +1664,46 @@
       const bookFormStatus = document.getElementById("bookFormStatus");
       const bookSubmitBtn = document.getElementById("bookSubmitBtn");
       const bookFormModeTitle = document.getElementById("bookFormModeTitle");
-      const cancelBookEditBtn = document.getElementById(
-        "cancelBookEditBtn",
-      );
+      const cancelBookEditBtn = document.getElementById("cancelBookEditBtn");
       const booksListEl = document.getElementById("booksList");
       const booksListTitleEl = document.getElementById("booksListTitle");
       const booksListStatus = document.getElementById("booksListStatus");
+      const bookYearSelect = document.getElementById("book-year");
+      const bookSeasonLabel = document.querySelector('label[for="book-season"]');
+
+      bookSeasonLabel.addEventListener("click", () => {
+        window.alert(
+          `🌸 봄 3월 · 4월 · 5월
+☀️ 여름 6월 · 7월 · 8월
+🍂 가을 9월 · 10월 · 11월
+❄️ 겨울 12월 · 1월 · 2월`,
+        );
+      });
+
+      const currentBookYear = new Date().getFullYear();
+      for (let year = currentBookYear; year >= 1900; year -= 1) {
+        const option = document.createElement("option");
+        option.value = String(year);
+        option.textContent = `${year}년`;
+        bookYearSelect.append(option);
+      }
+      for (
+        let year = currentBookYear + 1;
+        year <= currentBookYear + 5;
+        year += 1
+      ) {
+        const option = document.createElement("option");
+        option.value = String(year);
+        option.textContent = `${year}년`;
+        bookYearSelect.append(option);
+      }
 
       // [비디오장] 요소
       const videoForm = document.getElementById("videoForm");
       const videoFormStatus = document.getElementById("videoFormStatus");
       const videoSubmitBtn = document.getElementById("videoSubmitBtn");
       const videoFormModeTitle = document.getElementById("videoFormModeTitle");
-      const cancelVideoEditBtn = document.getElementById(
-        "cancelVideoEditBtn",
-      );
+      const cancelVideoEditBtn = document.getElementById("cancelVideoEditBtn");
       const videosListEl = document.getElementById("videosList");
       const videosListTitleEl = document.getElementById("videosListTitle");
       const videosListStatus = document.getElementById("videosListStatus");
@@ -2695,6 +2747,24 @@
       // =========================================================
       // 3. 책장 관리 (books)
       // =========================================================
+      const bookSeasonOrder = ["봄", "여름", "가을", "겨울"];
+
+      function compareBookPeriod(a, b) {
+        const aToRead = a.category === "to-read";
+        const bToRead = b.category === "to-read";
+        if (aToRead !== bToRead) return aToRead ? -1 : 1;
+
+        const aSeason = bookSeasonOrder.indexOf(a.book_season);
+        const bSeason = bookSeasonOrder.indexOf(b.book_season);
+        const aHasPeriod = Number.isInteger(a.book_year) && aSeason !== -1;
+        const bHasPeriod = Number.isInteger(b.book_year) && bSeason !== -1;
+
+        if (aHasPeriod !== bHasPeriod) return aHasPeriod ? -1 : 1;
+        if (!aHasPeriod) return 0;
+
+        return b.book_year - a.book_year || bSeason - aSeason;
+      }
+
       async function loadBookcaseBooks() {
         booksListStatus.className = "status";
 
@@ -2702,7 +2772,7 @@
           const { data, error } = await sb
             .from("bookcase_books")
             .select(
-              "id, title, author, isbn, cover_url, memo, category, is_published",
+              "id, title, author, publisher, book_year, book_season, isbn, cover_url, memo, category, is_published",
             )
             .order("created_at", { ascending: false });
 
@@ -2711,11 +2781,12 @@
             throw new Error("책 목록 데이터 형식이 올바르지 않습니다.");
           }
 
-          allBooks = data;
+          allBooks = data.sort(compareBookPeriod);
           booksListTitleEl.textContent = `등록된 책 목록 (${allBooks.length}권)`;
 
           if (allBooks.length === 0) {
-            booksListEl.innerHTML = '<div class="hint">등록된 책이 없습니다.</div>';
+            booksListEl.innerHTML =
+              '<div class="hint">등록된 책이 없습니다.</div>';
             return;
           }
 
@@ -2745,6 +2816,9 @@
             const author = book.author
               ? `<span class="work-sub">${escapeHtml(book.author)}</span>`
               : "";
+            const publisher = book.publisher
+              ? `<span class="work-sub">출판사 ${escapeHtml(book.publisher)}</span>`
+              : "";
             const isbn = book.isbn
               ? `<span class="work-sub">ISBN ${escapeHtml(book.isbn)}</span>`
               : "";
@@ -2754,6 +2828,7 @@
                 <div class="work-meta">
                   <span class="work-title">${escapeHtml(book.title)}</span>
                   ${author}
+                  ${publisher}
                   ${isbn}
                   <span class="badge-private">${categoryLabel}</span>
                 </div>
@@ -2779,6 +2854,10 @@
 
         document.getElementById("book-title").value = target.title || "";
         document.getElementById("book-author").value = target.author || "";
+        document.getElementById("book-publisher").value =
+          target.publisher || "";
+        document.getElementById("book-year").value = target.book_year || "";
+        document.getElementById("book-season").value = target.book_season || "";
         document.getElementById("book-isbn").value = target.isbn || "";
         document.getElementById("book-category").value =
           target.category === "reading" || target.category === "read"
@@ -2794,7 +2873,10 @@
         document.getElementById("book-upload-status").textContent = "";
 
         renderBookcaseBooks();
-        bookFormModeTitle.scrollIntoView({ behavior: "smooth", block: "start" });
+        bookFormModeTitle.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
       };
 
       function resetBookToCreateMode() {
@@ -2804,9 +2886,7 @@
         bookSubmitBtn.textContent = "책 등록하기";
         bookForm.reset();
         document.getElementById("book-cover-preview").removeAttribute("src");
-        document
-          .getElementById("book-cover-preview")
-          .classList.remove("show");
+        document.getElementById("book-cover-preview").classList.remove("show");
         document.getElementById("book-upload-status").textContent = "";
         renderBookcaseBooks();
       }
@@ -2861,6 +2941,10 @@
         const payload = {
           title: document.getElementById("book-title").value.trim(),
           author: document.getElementById("book-author").value.trim() || null,
+          publisher:
+            document.getElementById("book-publisher").value.trim() || null,
+          book_year: Number(document.getElementById("book-year").value),
+          book_season: document.getElementById("book-season").value,
           isbn: document.getElementById("book-isbn").value.trim() || null,
           cover_url: coverUrl || null,
           memo: document.getElementById("book-memo").value.trim() || null,
@@ -2970,10 +3054,9 @@
             const categoryLabel =
               categoryLabels[video.category] || categoryLabels.drama;
             const date = video.created_at
-              ? video.created_at.slice(0, 10).replace(
-                  /^(\d{4})-(\d{2})-(\d{2})$/,
-                  "$1年$2月$3日",
-                )
+              ? video.created_at
+                  .slice(0, 10)
+                  .replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$1年$2月$3日")
               : "";
 
             return `
@@ -3045,7 +3128,9 @@
           .toISOString()
           .slice(0, 10);
         document.getElementById("video-date").value = localToday;
-        document.getElementById("video-thumbnail-preview").removeAttribute("src");
+        document
+          .getElementById("video-thumbnail-preview")
+          .removeAttribute("src");
         document
           .getElementById("video-thumbnail-preview")
           .classList.remove("show");
@@ -3153,7 +3238,10 @@
           );
           await loadVideocaseVideos();
         } catch (error) {
-          console.error(isEditing ? "영상 수정 오류:" : "영상 등록 오류:", error);
+          console.error(
+            isEditing ? "영상 수정 오류:" : "영상 등록 오류:",
+            error,
+          );
           showStatus(
             videoFormStatus,
             `${isEditing ? "수정" : "등록"} 오류: ${error.message}`,
