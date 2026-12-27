@@ -176,7 +176,7 @@ main {
 .book-dialog {
   width: min(450px, calc(100% - 32px));
   border: 1px solid #111;
-  max-height: 55%;
+  max-height: 75%;
   overflow-x: hidden;
   padding: 1.8rem;
 }
@@ -301,6 +301,10 @@ body:has(.book-dialog[open]) {
   }
 
   .book-card__info h2 {
+    font-size: 0.8rem;
+  }
+
+  .book-dialog__content {
     font-size: 0.8rem;
   }
 }
