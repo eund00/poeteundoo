@@ -93,7 +93,7 @@ async function loadMonthDiaryArchive() {
       return;
     }
 
-    const itemsPerPage = 5;
+    const itemsPerPage = 6;
     let currentPage = 1;
     let firstPageHeight = null;
 
