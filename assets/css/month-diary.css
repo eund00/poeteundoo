@@ -3,6 +3,7 @@
   padding: 3rem 0 6rem;
   background-color: #f7f6f2;
   background-attachment: fixed;
+  margin-bottom: 0;
 }
 
 .month-diary-detail::before {
